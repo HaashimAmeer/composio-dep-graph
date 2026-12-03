@@ -2,6 +2,8 @@
 
 Open `out/graph.html` and pick any tool. It shows what that tool needs and where each input can come from, up to 3 steps back.
 
+**Heads up:** the OpenRouter key from `scaffold.sh` didn't work for me. The key endpoint returned "Invalid API key" for my Composio key - and for a made-up one too, so I couldn't tell which side the problem was on. Rather than skip the LLM part, I used my own Claude (Opus 4.5 through my Claude Code login) for the judge pass below.
+
 ## The short version
 
 Before an agent runs an action, every input it needs falls into one of four buckets:
@@ -26,9 +28,7 @@ I used AI agents for most of the typing, the way I'd normally work. The decision
 
 That got 2,734 edges.
 
-**Pass 2 is Claude as a judge.** Name matching can't tell a real dependency from a coincidence, so I had Claude (Opus 4.5, through Claude Code) review every input that had candidates and keep only the ones an agent would actually call. It can drop or reorder candidates but can't add new ones, so every edge still traces back to a real output field. It cut the graph to 1,825 edges and caught things my rules didn't - REST user ids offered for a GraphQL `userId`, secret-encryption keys offered as deploy keys, Drive labels mixed up with Gmail labels. 109 inputs lost all their candidates, and I left those marked as no source instead of keeping a wrong edge.
-
-One note: the setup script's OpenRouter key never worked for me (the endpoint returned "Invalid API key" even for a made-up key), so the judge runs on my own Claude Code login instead.
+**Pass 2 is Claude as a judge.** Name matching can't tell a real dependency from a coincidence, so I had Claude review every input that had candidates and keep only the ones an agent would actually call. It can drop or reorder candidates but can't add new ones, so every edge still traces back to a real output field. It cut the graph to 1,825 edges and caught things my rules didn't - REST user ids offered for a GraphQL `userId`, secret-encryption keys offered as deploy keys, Drive labels mixed up with Gmail labels. 109 inputs lost all their candidates, and I left those marked as no source instead of keeping a wrong edge.
 
 ## How I checked it
 
