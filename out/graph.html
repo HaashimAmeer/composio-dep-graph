@@ -24,7 +24,7 @@ function show(id){const n=N.get(id);if(!n)return;const depth=+document.getElemen
 for(let i=0;i<depth;i++){const next=[];for(const t of frontier)for(const e of into.get(t)||[]){es.push(e);if(!keep.has(e[0])){keep.add(e[0]);next.push(e[0])}}frontier=next}
 draw([...keep],es,id);
 document.getElementById('detail').innerHTML='<h4>'+id+'</h4><ul>'+n.inputs.map(i=>'<li><b>'+i.name+'</b> <span class="k '+i.kind+'">'+i.kind+'</span>'+(i.required?'':' <i>(optional)</i>')+
-(i.producers&&i.producers.length?'<br>from: '+i.producers.map(p=>'<a href="#" onclick="show(\''+p+'\');return false">'+p+'</a> <code>'+((into.get(id)||[]).find(e=>e[0]===p&&e[2]===i.name)||[])[4]+'</code>').join('<br>'):'')+
+(i.judge_reason?'<br><i style="color:#666">Claude: '+i.judge_reason+'</i>':'')+(i.producers&&i.producers.length?'<br>from: '+i.producers.map(p=>'<a href="#" onclick="show(\''+p+'\');return false">'+p+'</a> <code>'+((into.get(id)||[]).find(e=>e[0]===p&&e[2]===i.name)||[])[4]+'</code>').join('<br>'):'')+
 (i.kind==='context'&&D.contextResolvers[i.name]&&D.contextResolvers[i.name].length?'<br><code>ask once, or resolve via '+D.contextResolvers[i.name].join(', ')+'</code>':'')+'</li>').join('')+'</ul>';}
 document.getElementById('q').addEventListener('change',e=>show(e.target.value.trim()));
 document.getElementById('d').addEventListener('change',()=>show(document.getElementById('q').value.trim()||'GOOGLESUPER_REPLY_TO_THREAD'));
