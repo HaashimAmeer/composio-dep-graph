@@ -40,7 +40,9 @@ const BARE: Record<string, string> = {
 
 /** Reduce an input param to a canonical key like `thread_id`, or null if it isn't id-like. */
 function paramKey(raw: string): string | null {
+  if (raw.includes("__")) return null; // flattened sub-objects like author__name are content, not ids
   const p = snake(raw);
+  if (/^(display|first|last|full|given|family|nick|sender|from)_(name|email)$/.test(p)) return null; // what to call something, not which thing
   if (BARE[p]) return BARE[p];
   if (p.endsWith("_email") || p.endsWith("_emails")) return "email";
   for (const a of ATTRS) {
@@ -161,7 +163,7 @@ async function main() {
           const ent = key!.replace(/_(id|number|slug|sha|name|key|login|email|resource_name)$/, "");
           let s = verbW;
           if (field.depthInArrays > 1) s *= 0.45; // id buried inside another entity's list (e.g. PR numbers inside workflow runs)
-          if (field.ownerEntity && ent && field.ownerEntity !== ent && !(key === "email")) s *= 0.6;
+          if (field.ownerEntity && ent && field.ownerEntity !== ent && !(key === "email")) s *= 0.4; // e.g. a codespace's git ref is not how you find a branch
           if (primaryEntity(p.slug) === ent) s *= 1.15;
           if (tkOf(p) !== tk) continue; // cross-toolkit matches (GitHub "events" for Calendar events) are name collisions
           const sub = snake(name).replace(/_?(id|ids)$/, "");
@@ -190,7 +192,7 @@ async function main() {
           if (match && ["LIST", "SEARCH", "FIND", ...(key === "email" ? ["GET"] : [])].includes(v) && !requiredKeys(p).includes(key!))
             scored.set(p.slug, { from: p.slug, to: t.slug, param: name, key: key!, via: "(untyped output; inferred from tool name)", score: +(0.5 * boost * (isReq ? 1 : 0.8)).toFixed(3), required: isReq, inferred: true });
         }
-        const top = [...scored.values()].filter((e) => e.score >= 0.4).sort((a, b) => b.score - a.score).slice(0, isReq ? 3 : 2);
+        const top = [...scored.values()].filter((e) => e.score >= 0.45).sort((a, b) => b.score - a.score).slice(0, isReq ? 3 : 2);
         edges.push(...top);
         entry.producers = top.map((e) => e.from);
         if (!top.length) entry.kind = isReq ? "unresolved" : "user";
