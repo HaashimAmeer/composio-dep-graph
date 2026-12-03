@@ -1,0 +1,37 @@
+{
+  "_note": "Hand-labelled. must_include: one of the expected producers (regex on slug) must appear among the param's producers. must_not: no producer matching the regex may appear. kind: expected classification of an input.",
+  "must_include": [
+    {"consumer": "GOOGLESUPER_REPLY_TO_THREAD", "param": "thread_id", "expect": "LIST_THREADS"},
+    {"consumer": "GOOGLESUPER_SEND_EMAIL", "param": "recipient_email", "expect": "SEARCH_PEOPLE|GET_CONTACTS|GET_PEOPLE"},
+    {"consumer": "GOOGLESUPER_DELETE_DRAFT", "param": "draft_id", "expect": "LIST_DRAFTS"},
+    {"consumer": "GOOGLESUPER_FETCH_MESSAGE_BY_MESSAGE_ID", "param": "message_id", "expect": "FETCH_EMAILS|LIST_MESSAGES"},
+    {"consumer": "GOOGLESUPER_BATCH_GET", "param": "spreadsheet_id", "expect": "SEARCH_SPREADSHEETS|FIND_FILE|LIST_FILES"},
+    {"consumer": "GOOGLESUPER_UPDATE_EVENT", "param": "event_id", "expect": "FIND_EVENT|EVENTS_LIST"},
+    {"consumer": "GOOGLESUPER_DELETE_LABEL", "param": "*", "expect": "LIST_LABELS"},
+    {"consumer": "GOOGLESUPER_DELETE_TASK", "param": "task_id", "expect": "LIST_TASKS"},
+    {"consumer": "GOOGLESUPER_DELETE_TASK", "param": "tasklist_id", "expect": "LIST_TASK_LISTS"},
+    {"consumer": "GOOGLESUPER_DELETE_COMMENT", "param": "comment_id", "expect": "LIST_COMMENTS"},
+    {"consumer": "GOOGLESUPER_DELETE_PERMISSION", "param": "permission_id", "expect": "LIST_PERMISSIONS"},
+    {"consumer": "GITHUB_CREATE_AN_ISSUE_COMMENT", "param": "issue_number", "expect": "LIST_REPOSITORY_ISSUES"},
+    {"consumer": "GITHUB_MERGE_A_PULL_REQUEST", "param": "pull_number", "expect": "LIST_PULL_REQUESTS|FIND_PULL_REQUESTS"},
+    {"consumer": "GITHUB_CANCEL_WORKFLOW_RUN", "param": "run_id", "expect": "LIST_WORKFLOW_RUNS"},
+    {"consumer": "GITHUB_CREATE_A_GIST_COMMENT", "param": "gist_id", "expect": "LIST_GISTS"},
+    {"consumer": "GITHUB_ADD_OR_UPDATE_TEAM_MEMBERSHIP_FOR_USER", "param": "team_slug", "expect": "LIST_TEAMS"},
+    {"consumer": "GITHUB_CREATE_A_REPLY_FOR_A_REVIEW_COMMENT", "param": "comment_id", "expect": "REVIEW_COMMENTS"},
+    {"consumer": "GITHUB_DELETE_A_RELEASE", "param": "release_id", "expect": "LIST_RELEASES"}
+  ],
+  "must_not": [
+    {"consumer": "GITHUB_MERGE_A_PULL_REQUEST", "param": "pull_number", "forbid": "WORKFLOW_RUN", "why": "PR numbers embedded in CI runs: nobody queries CI to find a PR"},
+    {"consumer": "GOOGLESUPER_BATCH_GET", "param": "spreadsheet_id", "forbid": "FOLDER", "why": "a folder search doesn't return spreadsheets"},
+    {"consumer": "GOOGLESUPER_REPLY_TO_THREAD", "param": "thread_id", "forbid": "^GITHUB_", "why": "cross-toolkit name collision"},
+    {"consumer": "GOOGLESUPER_UPDATE_EVENT", "param": "event_id", "forbid": "^GITHUB_", "why": "GitHub issue 'events' are not calendar events"},
+    {"consumer": "GOOGLESUPER_SEND_EMAIL", "param": "recipient_email", "forbid": "FIND_FILE|FIND_EVENT", "why": "file owners / attendees are not a way to look up a person"}
+  ],
+  "kind": [
+    {"consumer": "GITHUB_CREATE_AN_ISSUE_COMMENT", "param": "owner", "kind": "context"},
+    {"consumer": "GITHUB_CREATE_AN_ISSUE_COMMENT", "param": "repo", "kind": "context"},
+    {"consumer": "GITHUB_CREATE_AN_ISSUE_COMMENT", "param": "body", "kind": "user"},
+    {"consumer": "GOOGLESUPER_UPDATE_EVENT", "param": "start_datetime", "kind": "user"},
+    {"consumer": "GOOGLESUPER_SEND_EMAIL", "param": "user_id", "kind": "absent"}
+  ]
+}

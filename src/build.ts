@@ -28,7 +28,8 @@ const ENTITY_ALIAS: Record<string, string> = {
   calendar_list: "calendar", item: "", value: "", result: "",
 };
 const ATTRS = ["id", "ids", "number", "slug", "sha", "name", "key", "email", "login", "node_id"];
-const canonEntity = (e: string) => { const s = singular(snake(e)); return ENTITY_ALIAS[s] ?? s; };
+// Underscores are dropped so `task_list` and `tasklist` land on the same key.
+const canonEntity = (e: string) => { const s = singular(snake(e)); return (ENTITY_ALIAS[s] ?? s).replace(/_/g, ""); };
 
 // Bare names that are really ids. "branch" means a branch name, "ref" is a git ref, etc.
 const BARE: Record<string, string> = {
@@ -90,7 +91,10 @@ const VERB_WEIGHT: Record<string, number> = { LIST: 1, SEARCH: 1, FIND: 1, GET: 
 function verbOf(slug: string) { return slug.split("_")[1] ?? ""; }
 function primaryEntity(slug: string) {
   const toks = slug.split("_").slice(2).map((t) => t.toLowerCase()).filter((t) => !["for", "the", "a", "an", "of", "in", "by", "authenticated", "user", "repository", "org", "organization"].includes(t));
-  return canonEntity(toks[toks.length - 1] ?? "");
+  const last = toks[toks.length - 1] ?? "";
+  // LIST_TASK_LISTS -> "tasklist", not "list"
+  if (["list", "lists"].includes(last) && toks.length > 1) return canonEntity(toks[toks.length - 2] + "list");
+  return canonEntity(last);
 }
 
 // Words in a param description that mark it as something only the user can say.
@@ -167,7 +171,7 @@ async function main() {
             if (FILE_SUBTYPES.includes(pRaw) && pRaw !== sub) s *= 0.3; // a folder search doesn't give you a spreadsheet
             if (pRaw === sub || p.slug.includes(sub.toUpperCase())) s *= 1.3;
           }
-          if (key === "email") s *= ["contact", "member", "user", "participant", "attendee", "person"].includes(primaryEntity(p.slug)) ? 1.3 : 0.5;
+          if (key === "email") { const pe = primaryEntity(p.slug); s *= pe === "contact" ? 1.6 : ["member", "user", "participant", "attendee"].includes(pe) ? 0.9 : 0.5; }
           const unresolved = requiredKeys(p).filter((k) => !context.get(tkOf(p))!.size || true).length;
           s *= Math.pow(0.85, unresolved); // simpler producers first
           if (!isReq) s *= 0.8;
@@ -182,8 +186,8 @@ async function main() {
           const v = verbOf(p.slug);
           const pe = primaryEntity(p.slug);
           const match = pe === ent || (key === "email" && pe === "contact");
-          const boost = key === "email" && pe === "contact" ? 1.6 : 1;
-          if (match && ["LIST", "SEARCH", "FIND"].includes(v) && !requiredKeys(p).includes(key!))
+          const boost = key === "email" && pe === "contact" ? 2.6 : 1;
+          if (match && ["LIST", "SEARCH", "FIND", ...(key === "email" ? ["GET"] : [])].includes(v) && !requiredKeys(p).includes(key!))
             scored.set(p.slug, { from: p.slug, to: t.slug, param: name, key: key!, via: "(untyped output; inferred from tool name)", score: +(0.5 * boost * (isReq ? 1 : 0.8)).toFixed(3), required: isReq, inferred: true });
         }
         const top = [...scored.values()].filter((e) => e.score >= 0.4).sort((a, b) => b.score - a.score).slice(0, isReq ? 3 : 2);
