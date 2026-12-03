@@ -17,7 +17,7 @@ Across 1,660 tools (541 Google Super, 1,119 GitHub) that's 873 inputs another to
 
 ## How I built it
 
-I used AI agents for most of the typing, the way I'd normally work. The decisions and the checking are mine.
+I built this the way I normally work: I set the approach and what "good" meant, AI agents wrote the code, and I reviewed the output and pushed back where edges looked wrong.
 
 **Pass 1 is plain rules.** I turned input names and output fields into the same vocabulary, so `thread_id`, `threadId` and `data.threads[].id` all mean the same thing. Then I scored each possible producer: list and search tools beat get, get beats create, and simpler tools beat ones that need a bunch of ids themselves. A few rules came straight from looking at bad edges:
 
@@ -32,7 +32,7 @@ That got 2,734 edges.
 
 ## How I checked it
 
-`eval/ground_truth.json` has 31 checks I wrote by hand. I tried to include the traps, not just the easy wins:
+`eval/ground_truth.json` has 31 targeted checks, written with AI and reviewed by me. They're built from the README's own examples plus the traps I expected, not just the easy wins:
 
 - 20 edges that have to exist (reply-to-thread gets `thread_id` from list-threads, merge-PR gets `pull_number` from list-PRs, send-email gets a recipient from Contacts, ...)
 - 6 edges that must not exist (PR numbers from CI runs, spreadsheets from folder search, branches from codespaces, ...)
