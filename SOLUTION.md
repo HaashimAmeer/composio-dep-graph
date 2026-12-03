@@ -1,6 +1,6 @@
 # Tool dependency graph: Google Super + GitHub
 
-**Open `out/graph.html`** in a browser. Pick any tool to see each input it needs and where that input can come from, up to 3 hops back. "Show whole graph" draws everything.
+**Open `out/graph.html`** in a browser (built from the Claude-reviewed graph, `out/graph.judged.json`). Pick any tool to see each input it needs and where that input can come from, up to 3 hops back. "Show whole graph" draws everything.
 
 ## Run it
 
@@ -10,7 +10,9 @@ bun run src/fetch.ts          # raw tool catalogs -> data/
 bun run src/fetch_missing.ts  # GitHub has ~1,300 tools; the SDK listing stops at 1,000
 bun run src/build.ts          # -> out/graph.json
 bun run src/eval.ts           # -> out/eval.md
-bun run src/viz.ts            # -> out/graph.html
+bun run src/judge.ts          # Claude review -> out/graph.judged.json (needs Claude Code logged in)
+bun run src/eval.ts out/graph.judged.json
+bun run src/viz.ts out/graph.judged.json   # -> out/graph.html
 ```
 
 ## What it produces
@@ -65,11 +67,30 @@ the easy cases:
 because an earlier run failed a check or showed up wrong in a random sample of edges (codespace refs,
 "branches" singularised to "branche", task-list naming).
 
+## Second pass: Claude as a judge
+
+Name matching can't tell a real dependency from a coincidence, so `src/judge.ts` sends every input that has
+candidate producers (1,076) to Claude (Opus 4.5 via Claude Code headless, 20 per call) and asks which
+candidates an agent would realistically call. **Claude can only drop or reorder candidates, never add one**,
+so every remaining edge still points at a concrete output field.
+
+| | Rules only | Rules + Claude |
+|---|---|---|
+| Edges | 2,734 | 1,825 |
+| Eval checks | 31/31 | 31/31 |
+| Required inputs with a producer | 962 | 873 |
+
+Cuts it made that the rules couldn't: REST numeric user ids offered for a GraphQL `userId`; secret-encryption
+public keys offered as deploy keys; Drive labels offered for Gmail labels; a "create" tool offered as the way
+to find something you're about to delete; Contacts `resourceName` offered for a Google Ads resource. 109
+inputs lost all their candidates and are now marked unresolved, which is more honest than a wrong edge.
+Each input keeps Claude's one-line reason, shown in the viewer.
+
 ## Known limits / next steps
 
-- **Scores are heuristic.** The eval covers the patterns I expect to matter most, not every edge. Next step: an
-  LLM judge over the top edge per input (does this producer realistically give you this value?), scored
-  against the same ground truth so it has to beat the deterministic baseline.
+- **The eval covers the patterns I expect to matter most, not every edge.** Both passes score 31/31, so the set
+  doesn't yet separate them; the next step is labelling a random sample of judged-out edges to measure how
+  often Claude's cuts are right.
 - **187 unresolved inputs** are mostly ids no listed tool returns (Copilot space numbers, custom image ids,
   migration ids). Some may be fixable with more aliases; some genuinely need the user.
 - Context values (`owner`, `repo`) have suggested resolvers (list the user's repos and orgs) shown in the

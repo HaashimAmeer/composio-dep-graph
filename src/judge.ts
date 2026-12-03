@@ -11,7 +11,7 @@
 import { readFile, writeFile } from "fs/promises";
 import { existsSync } from "fs";
 
-const MODEL = process.env.JUDGE_MODEL ?? "sonnet";
+const MODEL = process.env.JUDGE_MODEL ?? ""; // empty = whatever model the logged-in Claude Code account defaults to
 const BATCH = 20;
 const CONCURRENCY = 5;
 
@@ -39,7 +39,7 @@ for (const n of g.nodes) for (const i of n.inputs) {
 const cachePath = process.env.JUDGE_DRY ? "/tmp/judge_dry_cache.json" : "out/judge_cache.json";
 const cache: Record<string, { keep: string[]; reason: string }> = existsSync(cachePath) ? JSON.parse(await readFile(cachePath, "utf-8")) : {};
 const todo = items.filter((it) => !cache[it.id]);
-console.log(`${items.length} inputs to judge, ${items.length - todo.length} cached, model ${MODEL}`);
+console.log(`${items.length} inputs to judge, ${items.length - todo.length} cached, model ${MODEL || "account default"}`);
 
 const PROMPT = `You are reviewing a dependency graph for AI agent tools (Composio: Google Workspace + GitHub).
 For each item, an agent wants to call "tool" and needs a value for "input". The candidates are other tools
@@ -58,7 +58,7 @@ Items:
 
 async function judgeBatch(batch: any[]) {
   if (process.env.JUDGE_DRY) { for (const b of batch) cache[b.id] = { keep: b.candidates.slice(0, 1).map((c: any) => c.tool), reason: "dry run" }; return; }
-  const proc = Bun.spawn(["claude", "-p", "--model", MODEL, "--output-format", "text"], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
+  const proc = Bun.spawn(["claude", "-p", ...(MODEL ? ["--model", MODEL] : []), "--output-format", "text"], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
   proc.stdin.write(PROMPT + JSON.stringify(batch, null, 0));
   proc.stdin.end();
   const out = await new Response(proc.stdout).text();
@@ -92,7 +92,7 @@ console.log("");
 
 // Apply: keep only judged-in edges, re-ordered by Claude's preference. Unjudged inputs keep the rule-based edges.
 const judged = structuredClone(g);
-judged.judge = { model: MODEL, judged: Object.keys(cache).length, of: items.length };
+judged.judge = { model: MODEL || "Claude Code default", judged: Object.keys(cache).length, of: items.length };
 const keepOrder = new Map<string, number>();
 judged.edges = g.edges.filter((e: any) => {
   const c = cache[`${e.to}.${e.param}`];
