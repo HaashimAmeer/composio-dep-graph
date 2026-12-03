@@ -1,6 +1,6 @@
 # Tool dependency graph - Google Super + GitHub
 
-Open `out/graph.html` and pick any tool. It shows what that tool needs and where each input can come from, up to 3 steps back.
+Open `out/graph.html`, then pick an action (or hit one of the example buttons). It shows the plan an agent would follow - what to ask the user, which tools to run first - next to the graph, and **Play the plan** walks through it step by step.
 
 **Heads up:** the OpenRouter key from `scaffold.sh` didn't work for me. The key endpoint returned "Invalid API key" for my Composio key - and for a made-up one too, so I couldn't tell which side the problem was on. Rather than skip the LLM part, I used my own Claude (Opus 4.5 through my Claude Code login) for the judge pass below.
 
@@ -30,6 +30,24 @@ That got 2,734 edges.
 
 **Pass 2 is Claude as a judge.** Name matching can't tell a real dependency from a coincidence, so I had Claude review every input that had candidates and keep only the ones an agent would actually call. It can drop or reorder candidates but can't add new ones, so every edge still traces back to a real output field. It cut the graph to 1,825 edges and caught things my rules didn't - REST user ids offered for a GraphQL `userId`, secret-encryption keys offered as deploy keys, Drive labels mixed up with Gmail labels. 109 inputs lost all their candidates, and I left those marked as no source instead of keeping a wrong edge.
 
+## From graph to plan
+
+The readme's real question is "what do I get from the user, or what do I run first?" So `src/plan.ts` turns the graph into a plan for any tool:
+
+```
+bun run src/plan.ts GOOGLESUPER_SEND_EMAIL
+
+Ask the user: what to search for (for SEARCH_PEOPLE)
+1. Run SEARCH_PEOPLE (or GET_PEOPLE) -> recipient_email for SEND_EMAIL
+2. Run SEND_EMAIL
+```
+
+That's the readme's own "send an email to a name" example. Two planning rules I added after reading the first plans:
+- if a candidate can search by what the user said (a name, a title), use it first - searching contacts for "Sarah" beats listing every contact
+- optional inputs only get planned when nothing is required. Otherwise merging a PR would start with a side quest to search commits
+
+`out/plans.md` has six worked examples (send email, reply to thread, merge a PR, comment on an issue, add a sheet tab, delete a task).
+
 ## How I checked it
 
 `eval/ground_truth.json` has 31 targeted checks, written with AI and reviewed by me. They're built from the README's own examples plus the traps I expected, not just the easy wins:
@@ -55,5 +73,6 @@ bun run src/fetch_missing.ts  # GitHub has ~1,300 tools and the SDK stops at 1,0
 bun run src/build.ts          # pass 1 -> out/graph.json
 bun run src/judge.ts          # pass 2 (needs Claude Code logged in) -> out/graph.judged.json
 bun run src/eval.ts out/graph.judged.json
+bun run src/plan.ts           # -> out/plans.md (or pass a tool slug)
 bun run src/viz.ts out/graph.judged.json   # -> out/graph.html
 ```
