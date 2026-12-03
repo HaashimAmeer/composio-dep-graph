@@ -18,7 +18,11 @@ const TOOLKITS = ["googlesuper", "github"];
 
 // ---------- name normalisation ----------
 const snake = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/[^A-Za-z0-9]+/g, "_").toLowerCase().replace(/^_|_$/g, "");
-const singular = (w: string) => w.endsWith("ies") ? w.slice(0, -3) + "y" : w.endsWith("sses") ? w.slice(0, -2) : w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
+const singular = (w: string) =>
+  w.endsWith("ies") ? w.slice(0, -3) + "y"
+  : /(ch|sh|x|ss|us)es$/.test(w) ? w.slice(0, -2) // branches, statuses, boxes
+  : w.endsWith("s") && !w.endsWith("ss") && !w.endsWith("us") ? w.slice(0, -1)
+  : w;
 
 // Different names for the same thing. Drive owns sheets/docs/slides/folders, so their ids are file ids.
 const ENTITY_ALIAS: Record<string, string> = {
@@ -33,7 +37,7 @@ const canonEntity = (e: string) => { const s = singular(snake(e)); return (ENTIT
 
 // Bare names that are really ids. "branch" means a branch name, "ref" is a git ref, etc.
 const BARE: Record<string, string> = {
-  branch: "branch_name", ref: "branch_name", base: "branch_name", head: "branch_name", sha: "commit_sha", commit_sha: "commit_sha",
+  branch: "branch_name", ref: "branch_name", commit_id: "commit_sha", commit: "commit_sha", base: "branch_name", head: "branch_name", sha: "commit_sha", commit_sha: "commit_sha",
   recipient_email: "email", to: "email", email: "email", email_address: "email", attendee_email: "email", user_email: "email", send_as_email: "email",
   resource_name: "contact_resource_name", username: "user_login",
 };

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T22:50:18.365Z",
+ "generatedAt": "2026-12-03T22:51:15.011Z",
  "toolkits": [
   "googlesuper",
   "github"
@@ -13147,10 +13147,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -13786,10 +13789,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "contexts",
@@ -13860,10 +13866,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -13913,10 +13922,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -16326,10 +16338,13 @@
     },
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -17075,10 +17090,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "message",
@@ -19035,10 +19053,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repository_id",
@@ -19091,10 +19112,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -19250,10 +19274,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -19667,17 +19694,23 @@
    "inputs": [
     {
      "name": "base",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -19701,10 +19734,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "sha",
@@ -20120,10 +20156,14 @@
     },
     {
      "name": "commit_id",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
-     "key": "commit_id",
-     "producers": []
+     "key": "commit_sha",
+     "producers": [
+      "GITHUB_LIST_COMMITS",
+      "GITHUB_SEARCH_COMMITS",
+      "GITHUB_LIST_BRANCHES"
+     ]
     },
     {
      "name": "pull_number",
@@ -20158,10 +20198,13 @@
     },
     {
      "name": "commit_id",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
-     "key": "commit_id",
-     "producers": []
+     "key": "commit_sha",
+     "producers": [
+      "GITHUB_LIST_COMMITS",
+      "GITHUB_SEARCH_COMMITS"
+     ]
     },
     {
      "name": "pull_number",
@@ -20222,10 +20265,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "sha",
@@ -20427,10 +20473,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -20487,10 +20536,13 @@
     },
     {
      "name": "branch_name",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -20514,10 +20566,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -21002,10 +21057,13 @@
     },
     {
      "name": "branch",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "content",
@@ -21603,10 +21661,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -21630,10 +21691,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -21774,10 +21838,13 @@
     },
     {
      "name": "branch",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "message",
@@ -21830,10 +21897,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -22337,10 +22407,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -22485,10 +22558,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -23572,10 +23648,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -24250,10 +24329,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -24277,10 +24359,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -24875,10 +24960,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -24902,10 +24990,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -25491,10 +25582,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -25506,10 +25600,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -25855,10 +25952,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -26010,10 +26110,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -26043,10 +26146,13 @@
     },
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -26732,10 +26838,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -27060,10 +27169,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -27075,10 +27187,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -27189,10 +27304,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -27391,10 +27509,11 @@
      "name": "status_id",
      "kind": "resolvable",
      "required": true,
-     "key": "statu_id",
+     "key": "status_id",
      "producers": [
-      "GITHUB_CREATE_A_COMMIT_STATUS",
-      "GITHUB_CREATE_A_DEPLOYMENT_STATUS"
+      "GITHUB_GET_COMMIT_STATUSES",
+      "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
+      "GITHUB_CREATE_A_COMMIT_STATUS"
      ]
     },
     {
@@ -28440,17 +28559,23 @@
    "inputs": [
     {
      "name": "base",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -28486,10 +28611,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -28508,10 +28636,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "path",
@@ -28561,10 +28692,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "path",
@@ -28912,10 +29046,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -28964,10 +29101,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -28991,10 +29131,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -29074,10 +29217,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -29161,10 +29307,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -29389,10 +29538,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -30783,10 +30935,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -30884,10 +31039,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -30962,10 +31120,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -31074,10 +31235,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -31150,10 +31314,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -31292,10 +31459,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -31329,10 +31499,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -31642,10 +31815,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "sha",
@@ -32082,10 +32258,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -32184,10 +32363,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -32640,10 +32822,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -33497,17 +33682,23 @@
    "inputs": [
     {
      "name": "base",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -33982,10 +34173,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -34249,10 +34443,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -35015,10 +35212,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -35376,10 +35576,13 @@
     },
     {
      "name": "branch",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head_sha",
@@ -35423,10 +35626,13 @@
     },
     {
      "name": "branch",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head_sha",
@@ -35825,17 +36031,23 @@
    "inputs": [
     {
      "name": "base",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "head",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -36469,10 +36681,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -37001,10 +37216,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "contexts",
@@ -37034,10 +37252,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -37067,10 +37288,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -37136,10 +37360,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -37163,10 +37390,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "new_name",
@@ -38011,10 +38241,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -38044,10 +38277,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -38394,10 +38630,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "contexts",
@@ -38433,10 +38672,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -38466,10 +38708,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -39415,10 +39660,13 @@
    "inputs": [
     {
      "name": "base",
-     "kind": "user",
+     "kind": "resolvable",
      "required": false,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -39491,10 +39739,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "sha",
@@ -39799,10 +40050,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -39826,10 +40080,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -39900,10 +40157,13 @@
     },
     {
      "name": "branch",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     }
    ]
   },
@@ -39954,10 +40214,13 @@
    "inputs": [
     {
      "name": "ref",
-     "kind": "unresolved",
+     "kind": "resolvable",
      "required": true,
      "key": "branch_name",
-     "producers": []
+     "producers": [
+      "GITHUB_LIST_BRANCHES",
+      "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
+     ]
     },
     {
      "name": "repo",
@@ -47761,6 +48024,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_ADD_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_ADD_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORG_ISSUES_FOR_THE_AUTHENTICATED_USER",
    "to": "GITHUB_ADD_ASSIGNEES_TO_AN_ISSUE",
    "param": "issue_number",
@@ -48456,6 +48737,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_ADD_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_ADD_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORG_ISSUES_FOR_THE_AUTHENTICATED_USER",
    "to": "GITHUB_ADD_SUB_ISSUE",
    "param": "issue_id",
@@ -48490,6 +48789,42 @@
    "via": "data.sub_issues[].id",
    "score": 0.68,
    "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_ADD_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_ADD_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_ADD_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_ADD_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
   },
   {
    "from": "GITHUB_FIND_REPOSITORIES",
@@ -49653,6 +49988,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CLEAR_REPOSITORY_CACHE_BY_KEY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CLEAR_REPOSITORY_CACHE_BY_KEY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
    "to": "GITHUB_CLEAR_SELF_HOSTED_RUNNER_ORG_LABELS",
    "param": "runner_id",
@@ -49896,6 +50249,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_COMMIT_MULTIPLE_FILES",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_COMMIT_MULTIPLE_FILES",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_USERS",
    "to": "GITHUB_CONVERT_ORG_MEMBER_TO_OUTSIDE_COLLABORATOR",
    "param": "username",
@@ -50607,6 +50978,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_FIND_REPOSITORIES",
    "to": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
    "param": "repository_id",
@@ -50652,6 +51041,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_CODESPACE_IN_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_CODESPACE_IN_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_COMMITS",
    "to": "GITHUB_CREATE_A_COMMIT_COMMENT",
    "param": "commit_sha",
@@ -50703,6 +51110,24 @@
    "key": "commit_sha",
    "via": "data.branches[].commit.sha",
    "score": 1,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_DEPLOYMENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_DEPLOYMENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -50886,6 +51311,60 @@
    "required": false
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_PULL_REQUEST",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_PULL_REQUEST",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_PULL_REQUEST",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_PULL_REQUEST",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_COMMITS",
    "to": "GITHUB_CREATE_A_REFERENCE",
    "param": "sha",
@@ -51021,6 +51500,33 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_COMMITS",
+   "to": "GITHUB_CREATE_A_REVIEW_COMMENT_FOR_A_PULL_REQUEST",
+   "param": "commit_id",
+   "key": "commit_sha",
+   "via": "data.commits[].sha",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_SEARCH_COMMITS",
+   "to": "GITHUB_CREATE_A_REVIEW_COMMENT_FOR_A_PULL_REQUEST",
+   "param": "commit_id",
+   "key": "commit_sha",
+   "via": "data.items[].sha",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_REVIEW_COMMENT_FOR_A_PULL_REQUEST",
+   "param": "commit_id",
+   "key": "commit_sha",
+   "via": "data.branches[].commit.sha",
+   "score": 1,
+   "required": true
+  },
+  {
    "from": "GITHUB_FIND_PULL_REQUESTS",
    "to": "GITHUB_CREATE_A_REVIEW_COMMENT_FOR_A_PULL_REQUEST",
    "param": "pull_number",
@@ -51046,6 +51552,24 @@
    "via": "data.pull_requests[].number",
    "score": 0.85,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_COMMITS",
+   "to": "GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST",
+   "param": "commit_id",
+   "key": "commit_sha",
+   "via": "data.commits[].sha",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_SEARCH_COMMITS",
+   "to": "GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST",
+   "param": "commit_id",
+   "key": "commit_sha",
+   "via": "data.items[].sha",
+   "score": 0.92,
+   "required": false
   },
   {
    "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -51093,6 +51617,24 @@
    "required": false
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_COMMITS",
    "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
    "param": "sha",
@@ -51138,6 +51680,24 @@
    "required": false
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_REPOSITORY_WORKFLOWS",
    "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
    "param": "workflow_id",
@@ -51180,6 +51740,42 @@
    "key": "commit_sha",
    "via": "data.branches[].commit.sha",
    "score": 1,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_BRANCH",
+   "param": "branch_name",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_BRANCH",
+   "param": "branch_name",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -51504,6 +52100,24 @@
    "key": "commit_sha",
    "via": "data.items[].sha",
    "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
    "required": false
   },
   {
@@ -51894,6 +52508,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY",
    "to": "GITHUB_DELETE_ARTIFACT",
    "param": "artifact_id",
@@ -51939,6 +52589,24 @@
    "required": false
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_A_FILE",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_A_FILE",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_PACKAGES_FOR_AN_ORGANIZATION",
    "to": "GITHUB_DELETE_A_PACKAGE_VERSION_FOR_THE_AUTHENTICATED_USER",
    "param": "package_name",
@@ -51981,6 +52649,24 @@
    "key": "packageversion_id",
    "via": "data.package_versions[].id",
    "score": 0.722,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -52335,6 +53021,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_CODESPACES_FOR_THE_AUTHENTICATED_USER",
    "to": "GITHUB_DELETE_CODESPACE",
    "param": "codespace_name",
@@ -52448,6 +53152,24 @@
    "param": "reaction_id",
    "key": "reaction_id",
    "via": "data.reactions[].id",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
    "score": 0.85,
    "required": true
   },
@@ -53433,6 +54155,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DELETE_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DELETE_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORGANIZATION_CODESPACES_SECRETS",
    "to": "GITHUB_DELETE_REPO_CODESPACE_SECRET_BY_NAME",
    "param": "secret_name",
@@ -53883,6 +54623,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_JOBS_FOR_A_WORKFLOW_RUN",
    "to": "GITHUB_DOWNLOAD_JOB_LOGS_FOR_A_WORKFLOW_RUN",
    "param": "job_id",
@@ -54288,6 +55064,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ENVIRONMENTS",
    "to": "GITHUB_GET_ALL_DEPLOYMENT_PROTECTION_RULES_FOR_ENV",
    "param": "environment_name",
@@ -54627,6 +55439,42 @@
    "key": "file_sha",
    "via": "data.parents[].sha",
    "score": 0.722,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_A_COMMIT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_A_COMMIT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -55008,6 +55856,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_RELEASES",
    "to": "GITHUB_GET_A_RELEASE",
    "param": "release_id",
@@ -55060,6 +55926,42 @@
    "via": "data.assets[].id",
    "score": 0.85,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_A_REPOSITORY_README",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_A_REPOSITORY_README",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_A_REPOSITORY_README_FOR_A_DIRECTORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_A_REPOSITORY_README_FOR_A_DIRECTORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_REPOSITORY_RULESETS",
@@ -55476,6 +56378,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
    "to": "GITHUB_GET_CHECK_RUN",
    "param": "check_run_id",
@@ -55656,6 +56576,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_COMMIT_SIGNATURE_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_COMMIT_STATUSES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_COMMIT_STATUSES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_USERS",
    "to": "GITHUB_GET_CONTEXTUAL_INFORMATION_FOR_A_USER",
    "param": "username",
@@ -55726,6 +56682,24 @@
    "via": "data.environments[].protection_rules[].id",
    "score": 0.45,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_DEFAULT_ATTRIBUTES_FOR_A_CODESPACE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_DEFAULT_ATTRIBUTES_FOR_A_CODESPACE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_AN_ORGANIZATION",
@@ -55809,19 +56783,28 @@
    "required": true
   },
   {
-   "from": "GITHUB_CREATE_A_COMMIT_STATUS",
+   "from": "GITHUB_GET_COMMIT_STATUSES",
    "to": "GITHUB_GET_DEPLOYMENT_STATUS",
    "param": "status_id",
-   "key": "statu_id",
-   "via": "data.id",
-   "score": 0.684,
+   "key": "status_id",
+   "via": "data.statuses[].id",
+   "score": 0.831,
    "required": true
   },
   {
-   "from": "GITHUB_CREATE_A_DEPLOYMENT_STATUS",
+   "from": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
    "to": "GITHUB_GET_DEPLOYMENT_STATUS",
    "param": "status_id",
-   "key": "statu_id",
+   "key": "status_id",
+   "via": "data.statuses[].id",
+   "score": 0.722,
+   "required": true
+  },
+  {
+   "from": "GITHUB_CREATE_A_COMMIT_STATUS",
+   "to": "GITHUB_GET_DEPLOYMENT_STATUS",
+   "param": "status_id",
+   "key": "status_id",
    "via": "data.id",
    "score": 0.684,
    "required": true
@@ -56421,6 +57404,96 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_PULL_REQUESTS",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_PULL_REQUESTS",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_PULL_REQUESTS",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_PULL_REQUESTS",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_RAW_REPOSITORY_CONTENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_RAW_REPOSITORY_CONTENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_REPOSITORY_CONTENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_REPOSITORY_CONTENT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_CREATE_A_DISCUSSION",
    "to": "GITHUB_GET_REPOSITORY_DISCUSSION_THREAD",
    "param": "discussion_number",
@@ -56529,6 +57602,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_RULES_FOR_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_RULES_FOR_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORGANIZATION_CODESPACES_SECRETS",
    "to": "GITHUB_GET_SINGLE_ORG_SECRET_WITHOUT_DECRYPTION",
    "param": "secret_name",
@@ -56553,6 +57644,42 @@
    "key": "secret_name",
    "via": "data.secrets[].name",
    "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_STATUS_CHECKS_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_STATUS_CHECKS_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_TEAMS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_TEAMS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -56635,6 +57762,42 @@
    "via": "data.teams[].slug",
    "score": 1.15,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_THE_LICENSE_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_THE_LICENSE_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
@@ -56715,6 +57878,24 @@
    "key": "user_login",
    "via": "data.pull_requests[].user.login",
    "score": 1,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_GET_USERS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_GET_USERS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -57620,6 +58801,24 @@
    "inferred": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_APPS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_APPS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_CLASSROOMS",
    "to": "GITHUB_LIST_ASSIGNMENTS_FOR_A_CLASSROOM",
    "param": "classroom_id",
@@ -57636,6 +58835,24 @@
    "via": "data.classroom.id",
    "score": 0.722,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_AVAILABLE_MACHINE_TYPES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_AVAILABLE_MACHINE_TYPES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_COMMITS",
@@ -57662,6 +58879,24 @@
    "key": "commit_sha",
    "via": "data.branches[].commit.sha",
    "score": 1,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -57728,6 +58963,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_APPS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
    "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
    "param": "app_id",
@@ -57771,6 +59024,24 @@
    "via": "data.teams[].slug",
    "score": 1.15,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_CODEOWNERS_ERRORS",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_CODEOWNERS_ERRORS",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_USERS",
@@ -57836,6 +59107,24 @@
    "required": false
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_AN_ORGANIZATION",
    "to": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_A_REPOSITORY",
    "param": "tool_name",
@@ -57851,6 +59140,24 @@
    "key": "tool_name",
    "via": "data.analyses[].tool.name",
    "score": 0.8,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_CODE_SCANNING_ANALYSES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_CODE_SCANNING_ANALYSES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
    "required": false
   },
   {
@@ -57978,6 +59285,24 @@
    "via": "data.branches[].commit.sha",
    "score": 1,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_DEPLOYMENTS",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_DEPLOYMENTS",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_COMMITS",
@@ -58340,6 +59665,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_GITHUB_ACTIONS_CACHES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_GITHUB_ACTIONS_CACHES_FOR_A_REPOSITORY",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_USERS",
    "to": "GITHUB_LIST_GPG_KEYS_FOR_A_USER",
    "param": "username",
@@ -58365,6 +59708,24 @@
    "via": "data.pull_requests[].user.login",
    "score": 1,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_INSTANCES_OF_A_CODE_SCANNING_ALERT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_INSTANCES_OF_A_CODE_SCANNING_ALERT",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_LIST_CODE_SCANNING_ALERTS_FOR_AN_ORGANIZATION",
@@ -58688,6 +60049,24 @@
    "key": "codespace_name",
    "via": "data.codespaces[].name",
    "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_MATCHING_REFERENCES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_MATCHING_REFERENCES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -59285,6 +60664,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_PULL_REQUESTS",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_PULL_REQUESTS",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_PULL_REQUESTS",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_PULL_REQUESTS",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_COMMITS",
    "to": "GITHUB_LIST_PULL_REQUESTS_ASSOCIATED_WITH_A_COMMIT",
    "param": "commit_sha",
@@ -59663,6 +61078,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_REPOSITORY_ACTIVITIES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_REPOSITORY_ACTIVITIES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_REPOSITORY_RULE_SUITES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_REPOSITORY_RULE_SUITES",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_LIST_ISSUE_EVENTS_FOR_A_REPOSITORY",
    "to": "GITHUB_LIST_REPOSITORY_RULE_SUITES",
    "param": "actor_name",
@@ -59915,6 +61366,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORG_ISSUES_FOR_THE_AUTHENTICATED_USER",
    "to": "GITHUB_LIST_SUB_ISSUES",
    "param": "issue_number",
@@ -60138,6 +61607,24 @@
    "via": "data.pull_requests[].user.login",
    "score": 1,
    "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
   },
   {
    "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -60172,6 +61659,24 @@
    "param": "check_suite_id",
    "key": "checksuite_id",
    "via": "data.check_suites[].id",
+   "score": 0.68,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_WORKFLOW",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_WORKFLOW",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
    "score": 0.68,
    "required": false
   },
@@ -60433,6 +61938,42 @@
    "param": "pull_request_id",
    "key": "pullrequest_id",
    "via": "data.pull_requests[].id",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_MERGE_A_BRANCH",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_MERGE_A_BRANCH",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_MERGE_A_BRANCH",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_MERGE_A_BRANCH",
+   "param": "head",
+   "key": "branch_name",
+   "via": "data.branches[].name",
    "score": 0.85,
    "required": true
   },
@@ -60758,6 +62299,24 @@
    "key": "user_login",
    "via": "data.pull_requests[].user.login",
    "score": 1,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_REMOVE_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_REMOVE_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -61294,6 +62853,60 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_REMOVE_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_REMOVE_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_REMOVE_STATUS_CHECK_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_REMOVE_STATUS_CHECK_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_REMOVE_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_REMOVE_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_USERS",
    "to": "GITHUB_REMOVE_TEAM_MEMBERSHIP_FOR_A_USER",
    "param": "username",
@@ -61345,6 +62958,42 @@
    "key": "team_slug",
    "via": "data.teams[].slug",
    "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_REMOVE_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_REMOVE_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_RENAME_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_RENAME_A_BRANCH",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -61942,6 +63591,42 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_SET_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_SET_ADMIN_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_SET_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_SET_APP_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_GET_REPOSITORY_DISCUSSION_THREAD",
    "to": "GITHUB_SET_A_THREAD_SUBSCRIPTION",
    "param": "thread_id",
@@ -62056,6 +63741,60 @@
    "key": "secret_name",
    "via": "data.secrets[].name",
    "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_SET_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_SET_STATUS_CHECK_CONTEXTS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_SET_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_SET_TEAM_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_SET_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_SET_USER_ACCESS_RESTRICTIONS",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
    "required": true
   },
   {
@@ -62815,6 +64554,24 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_UPDATE_A_PULL_REQUEST",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.92,
+   "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_UPDATE_A_PULL_REQUEST",
+   "param": "base",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.68,
+   "required": false
+  },
+  {
    "from": "GITHUB_FIND_PULL_REQUESTS",
    "to": "GITHUB_UPDATE_A_PULL_REQUEST",
    "param": "pull_number",
@@ -62865,6 +64622,24 @@
    "param": "pull_number",
    "key": "pullrequest_number",
    "via": "data.pull_requests[].number",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_UPDATE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_UPDATE_A_REFERENCE",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
    "score": 0.85,
    "required": true
   },
@@ -63031,6 +64806,60 @@
    "required": true
   },
   {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_UPDATE_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_UPDATE_BRANCH_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_UPDATE_STATUS_CHECK_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_UPDATE_STATUS_CHECK_PROTECTION",
+   "param": "branch",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
+  },
+  {
    "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
    "to": "GITHUB_UPDATE_THE_AUTHENTICATED_USER",
    "param": "email",
@@ -63047,6 +64876,24 @@
    "via": "data.users[].email",
    "score": 0.72,
    "required": false
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES",
+   "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 1.15,
+   "required": true
+  },
+  {
+   "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
+   "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
+   "param": "ref",
+   "key": "branch_name",
+   "via": "data.branches[].name",
+   "score": 0.85,
+   "required": true
   }
  ]
 }
