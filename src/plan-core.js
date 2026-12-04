@@ -12,7 +12,7 @@ function planFor(nodes, edges, target, maxDepth) {
   var askUser = [];    // things only the user can say
   var seen = {};
 
-  function short(s) { return (s || "").replace(/^(GOOGLESUPER|GITHUB)_/, ""); }
+  function short(s) { var t = (s || "").replace(/^(GOOGLESUPER|GITHUB)_/, "").replace(/_/g, " ").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
   function addUnique(list, item) { if (!list.some(function (x) { return x.text === item.text; })) list.push(item); }
 
   function visit(id, depth, isRoot) {

@@ -50,7 +50,7 @@ const pos: Record<string, [number, number]> = {};
 ids.forEach((id, i) => (pos[id] = [Math.round(X[i]), Math.round(Y[i])]));
 
 const data = {
-  nodes: g.nodes.map((n: any) => ({ id: n.id, inputs: n.inputs, d: (tools.get(n.id)?.description ?? "").replace(/\s+/g, " ").slice(0, 180) })),
+  nodes: g.nodes.map((n: any) => ({ id: n.id, inputs: n.inputs, d: (() => { const t = (tools.get(n.id)?.description ?? "").replace(/\s+/g, " "); if (t.length <= 200) return t; const cut = t.slice(0, 200); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(" ")); return cut.slice(0, cut.lastIndexOf(". ") > 80 ? cut.lastIndexOf(". ") + 1 : end) + (cut.lastIndexOf(". ") > 80 ? "" : "…"); })() })),
   edges: g.edges.map((e: any) => [e.from, e.to, e.param, e.score, e.via]),
   pos, judged: !!g.judge,
 };
@@ -139,7 +139,7 @@ h+='<div class="sub" style="margin:-4px 0 10px">Tip: click any named dot on the 
 if(!D.pos[n.id])h+='<div class="card sub">This tool has no dependencies in the graph, so it isn\\'t on the web.</div>';
 if(plan.askOnce.length)h+='<div class="card"><h4>Ask once per session</h4>'+plan.askOnce.map(x=>'<span class="pill">'+esc(x.text)+'</span>').join("")+'</div>';
 if(plan.askUser.length)h+='<div class="card"><h4>Ask the user</h4>'+plan.askUser.map(x=>'<span class="pill">'+esc(x.text)+'</span>').join("")+'</div>';
-h+='<div class="card"><h4>Then run</h4>'+plan.steps.map((s,i)=>'<div class="step" id="s'+i+'"><div class="num">'+(i+1)+'</div><div><b data-id="'+s.tool+'">'+human(s.tool)+'</b>'+(s.final?' <span class="sub">(the action you asked for)</span>':s.feeds.map(f=>'<div class="sub">gives <code>'+esc(f.gives)+'</code>'+(f.optional?" (optional)":"")+(f.to!==n.id?" for "+human(f.to):"")+'</div><div class="field">'+esc(f.field)+'</div>').join("")+(s.feeds[0]&&s.feeds[0].alternatives.length?'<div class="alt">or: '+s.feeds[0].alternatives.map(human).join(", ")+'</div>':""))+'</div></div>').join("")+'</div>';
+h+='<div class="card"><h4>Then run</h4>'+plan.steps.map((s,i)=>'<div class="step" id="s'+i+'"><div class="num">'+(i+1)+'</div><div><b data-id="'+s.tool+'">'+human(s.tool)+'</b>'+(s.final?' <span class="sub">(the action you asked for)</span>':s.feeds.map(f=>'<div class="sub">gives <code>'+esc(f.gives)+'</code>'+(f.optional?" (optional)":"")+(f.to!==n.id?" for "+human(f.to):"")+'</div><div class="field">'+(/untyped/.test(f.field)?'matched by tool name (this tool has no typed output)':'from '+esc(f.field))+'</div>').join("")+(s.feeds[0]&&s.feeds[0].alternatives.length?'<div class="alt">or: '+s.feeds[0].alternatives.map(human).join(", ")+'</div>':""))+'</div></div>').join("")+'</div>';
 if(feeds(n.id))h+='<div class="card"><h4>This tool also feeds '+feeds(n.id)+' others</h4>'+[...new Set(outof.get(n.id).map(i=>D.edges[i][1]))].slice(0,8).map(t=>'<span class="pill" style="cursor:pointer" data-id="'+t+'">'+human(t)+'</span>').join("")+(feeds(n.id)>8?' <span class="sub">…</span>':'')+'</div>';
 h+='<details><summary>Every input this tool takes ('+n.inputs.length+')</summary>'+n.inputs.map(i=>'<div style="margin:6px 0"><b>'+esc(i.name)+'</b> <span class="kind k-'+i.kind+'">'+i.kind+'</span>'+(i.required?"":' <span class="sub">optional</span>')+(i.judge_reason?'<div class="why">Claude: '+esc(i.judge_reason)+'</div>':"")+(i.producers&&i.producers.length?'<div class="sub">from '+i.producers.map(p=>'<b data-id="'+p+'">'+human(p)+'</b>').join(", ")+'</div>':"")+'</div>').join("")+'</details>';
 setBody(h)}

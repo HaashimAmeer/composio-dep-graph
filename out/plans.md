@@ -4,7 +4,7 @@ Generated from `out/graph.judged.json` by `bun run src/plan.ts`. Each plan answe
 
 ### SEND_EMAIL
 
-Ask the user: `what to search for (for SEARCH_PEOPLE)`
+Ask the user: `what to search for (for Search people)`
 
 1. Run SEARCH_PEOPLE (or GET_PEOPLE) → `recipient_email` (optional) for SEND_EMAIL from `(untyped output; inferred from tool name)`
 2. **Run SEND_EMAIL**
