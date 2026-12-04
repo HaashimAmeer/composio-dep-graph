@@ -85,6 +85,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#555;font-size:13px}
 #main{flex:1;position:relative}#net{position:absolute;inset:0}
 #legend{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.96);border:1px solid #eee;border-radius:12px;padding:8px 10px;font-size:12px;max-width:470px;z-index:2;box-shadow:0 4px 16px rgba(0,0,0,.05)}
 #legend .tog{display:inline-flex;align-items:center;gap:5px;margin:2px 8px 2px 0;cursor:pointer;user-select:none;transition:opacity .15s}#legend .tog.off{opacity:.3}
+#fit{position:absolute;right:14px;top:14px;z-index:2;background:#fff;border:1px solid #ddd;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}#fit:hover{border-color:#1a73e8;color:#1a73e8}
 #hint{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.96);border:1px solid #eee;border-radius:10px;padding:6px 10px;font-size:12px;color:#666;z-index:2}
 </style></head><body>
 <div id="side">
@@ -96,7 +97,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#555;font-size:13px}
  </div>
  <div id="body"></div>
 </div>
-<div id="main"><div id="net"></div><div id="hint">Hover a dot for names · click to trace: <b style="color:#f29900">orange</b> = what it needs first, <b style="color:#1a73e8">blue</b> = what it feeds · Esc to go back</div><div id="legend"></div></div>
+<div id="main"><div id="net"></div><button id="fit" title="Zoom out to everything">&#x2922; Zoom to fit</button><div id="hint">Hover a dot for names · click to trace: <b style="color:#f29900">orange</b> = what it needs first, <b style="color:#1a73e8">blue</b> = what it feeds · Esc to go back</div><div id="legend"></div></div>
 <script>
 const D=${JSON.stringify(data)};
 ${planCore}
@@ -111,9 +112,9 @@ const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return"rgba("+(n>>16)+","+((n
 const feeds=id=>(outof.get(id)||[]).length;
 // ---- one network, positions precomputed ----
 const webIds=Object.keys(D.pos);const hidden=new Set();
-const base=id=>({id,x:D.pos[id][0],y:D.pos[id][1],shape:"dot",size:4+Math.sqrt(feeds(id))*2.6,label:feeds(id)>=20?human(id):undefined,title:human(id)+" · "+appOf(id)+(feeds(id)?" · feeds "+feeds(id):""),
+const base=id=>({id,x:D.pos[id][0],y:D.pos[id][1],shape:"dot",size:4+Math.sqrt(feeds(id))*2.6,label:feeds(id)>=20?human(id):"",title:human(id)+" · "+appOf(id)+(feeds(id)?" · feeds "+feeds(id):""),
   color:{background:COLOR[appOf(id)],border:COLOR[appOf(id)],highlight:{background:"#fbbc04",border:"#000"},hover:{background:"#fbbc04",border:"#000"}},font:{size:15,color:"#222",strokeWidth:4,strokeColor:"#fff"},hidden:hidden.has(appOf(id))});
-const ebase=(e,i)=>({id:i,from:e[0],to:e[1],arrows:{to:{enabled:true,scaleFactor:.35}},color:{color:"rgba(110,120,135,.18)",highlight:"#f29900",hover:"#f29900"},width:.6,title:e[2]+" ← "+e[4],label:undefined,smooth:false});
+const ebase=(e,i)=>({id:i,from:e[0],to:e[1],arrows:{to:{enabled:true,scaleFactor:.35}},color:{color:"rgba(110,120,135,.18)",highlight:"#f29900",hover:"#f29900"},width:.6,title:e[2]+" ← "+e[4],label:"",smooth:false});
 const ns=new vis.DataSet(webIds.map(base)),es=new vis.DataSet(D.edges.map(ebase));
 const net=new vis.Network(document.getElementById("net"),{nodes:ns,edges:es},{physics:false,layout:{improvedLayout:false},nodes:{scaling:{label:{enabled:true,min:11,max:20,drawThreshold:8,maxVisible:24}}},interaction:{hover:true,tooltipDelay:60,hideEdgesOnDrag:true,hideEdgesOnZoom:true,zoomSpeed:.7}});
 let mode="web",focusId=null,plan=null,playing=null;
@@ -123,13 +124,13 @@ return '<div class="title">The whole web</div><div class="desc">Each dot is a to
 '<div class="card"><h4>Most-used first steps</h4>'+hubs.map(h=>'<div class="hub" data-id="'+h+'"><i class="dot" style="background:'+COLOR[appOf(h)]+'"></i>'+human(h)+'<span class="n">feeds '+feeds(h)+'</span></div>').join("")+'</div>'}
 function bindPanel(){const B=document.getElementById("body");B.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>trace(b.dataset.id));const p=document.getElementById("play");if(p)p.onclick=play;const bk=document.getElementById("back");if(bk)bk.onclick=web}
 function setBody(h){const B=document.getElementById("body");B.style.animation="none";B.offsetHeight;B.style.animation="";B.innerHTML=h;bindPanel()}
-function web(){stop();mode="web";focusId=null;ns.update(webIds.map(base));es.update(D.edges.map(ebase));net.unselectAll();net.fit({animation:{duration:600,easingFunction:"easeInOutQuad"}});setBody(webPanel());try{history.replaceState(null,"",location.pathname)}catch(e){}}
+function web(){stop();mode="web";focusId=null;ns.update(webIds.map(base));es.update(D.edges.map(ebase));net.unselectAll();setBody(webPanel());try{history.replaceState(null,"",location.pathname)}catch(e){}}
 // ---- trace: keep the web, light up the chain ----
 function chain(id){const S=new Set([id]),EI=new Set();let fr=[id];for(let d=0;d<3;d++){const nx=[];fr.forEach(t=>(into.get(t)||[]).forEach(i=>{EI.add(i);const f=D.edges[i][0];if(!S.has(f)){S.add(f);nx.push(f)}}));fr=nx}return{S,EI}}
 function trace(id){stop();const n=N.get(id);if(!n)return;mode="trace";focusId=id;hovered=[];plan=planFor(D.nodes,D.edges,id,3);const {S,EI}=chain(id);const inPlan=new Set(plan.steps.map(s=>s.tool));
-const OUT=new Set(outof.get(id)||[]);const DOWN=new Set([...OUT].map(i=>D.edges[i][1]));
-ns.update(webIds.map(w=>{const up=S.has(w),dn=DOWN.has(w)&&!up,on=up||dn,c=COLOR[appOf(w)],lab=inPlan.has(w)||w===id||dn;return{id:w,label:lab?human(w):undefined,color:{background:w===id?"#fbbc04":on?c:hexA(c,.1),border:inPlan.has(w)?"#111":dn?"#1a73e8":on?c:hexA(c,.1)},borderWidth:inPlan.has(w)?2.5:dn?2:1,font:{size:w===id?19:inPlan.has(w)?16:dn?12:0,color:dn?"#174ea6":"#222",strokeWidth:5,strokeColor:"#fff"},size:on?(w===id?16:inPlan.has(w)?12:dn?7:6):3}}));
-es.update(D.edges.map((e,i)=>OUT.has(i)&&!EI.has(i)?{id:i,color:{color:"rgba(26,115,232,.55)"},width:1.2,label:undefined}:EI.has(i)?{id:i,color:{color:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?"#f29900":"rgba(90,100,115,.55)"},width:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?2.4:.8,label:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?e[2]:undefined,font:{size:12,color:"#7a4f00",strokeWidth:4,strokeColor:"#fff"}}:{id:i,color:{color:"rgba(110,120,135,.05)"},width:.4,label:undefined}));
+const OUT=new Set(outof.get(id)||[]);const DOWN=new Set([...OUT].map(i=>D.edges[i][1]));const DLAB=new Set([...DOWN].slice(0,12));
+ns.update(webIds.map(w=>{const up=S.has(w),dn=DOWN.has(w)&&!up,on=up||dn,c=COLOR[appOf(w)],lab=inPlan.has(w)||w===id||(dn&&DLAB.has(w));return{id:w,label:lab?human(w):"",color:{background:w===id?"#fbbc04":on?c:hexA(c,.1),border:inPlan.has(w)?"#111":dn?"#1a73e8":on?c:hexA(c,.1)},borderWidth:inPlan.has(w)?2.5:dn?2:1,font:{size:w===id?19:inPlan.has(w)?16:dn?12:14,color:dn?"#174ea6":"#222",strokeWidth:5,strokeColor:"#fff"},size:on?(w===id?16:inPlan.has(w)?12:dn?7:6):3}}));
+es.update(D.edges.map((e,i)=>OUT.has(i)&&!EI.has(i)?{id:i,color:{color:"rgba(26,115,232,.55)"},width:1.2,label:""}:EI.has(i)?{id:i,color:{color:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?"#f29900":"rgba(90,100,115,.55)"},width:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?2.4:.8,label:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?e[2]:"",font:{size:12,color:"#7a4f00",strokeWidth:4,strokeColor:"#fff"}}:{id:i,color:{color:"rgba(110,120,135,.05)"},width:.4,label:""}));
 const vis_=[...S,...DOWN].filter(s=>D.pos[s]);if(vis_.length)net.fit({nodes:vis_,animation:{duration:700,easingFunction:"easeInOutQuad"}});
 renderPlan(n);try{history.replaceState(null,"","#"+id)}catch(e){}}
 function renderPlan(n){const a=appOf(n.id);const pre=plan.steps.length-1;let h='<button class="back" id="back">&larr; Back to the whole web</button><div class="title"><i class="dot" style="background:'+COLOR[a]+'"></i>'+human(n.id)+'</div><div class="desc">'+a+' · '+esc(n.d)+'</div>';
@@ -148,11 +149,12 @@ const el=document.getElementById("s"+i);el.classList.add("on");el.scrollIntoView
 if(D.pos[t]){net.selectNodes([t]);net.focus(t,{scale:1.4,animation:{duration:600,easingFunction:"easeInOutQuad"}})}i++};tick();playing=setInterval(tick,1500)}
 // ---- hover preview: light a node's direct neighbours ----
 let hovered=[];
-net.on("hoverNode",p=>{if(mode!=="web")return;const nb=[p.node,...net.getConnectedNodes(p.node)];hovered=nb;ns.update(nb.map(id=>({id,label:human(id),font:{size:id===p.node?18:13,color:"#111",strokeWidth:4,strokeColor:"#fff"}})));net.selectEdges(net.getConnectedEdges(p.node))});
-net.on("blurNode",()=>{if(mode!=="web")return;ns.update(hovered.map(id=>({id,label:feeds(id)>=20?human(id):undefined,font:{size:15,color:"#222",strokeWidth:4,strokeColor:"#fff"}})));hovered=[];net.unselectAll()});
-net.on("click",p=>{if(p.nodes[0])trace(p.nodes[0]);else if(mode==="trace"&&!p.edges.length)web()});
+net.on("hoverNode",p=>{if(mode!=="web"){const cur=ns.get(p.node);if(cur&&!cur.label){hovered=[p.node];ns.update({id:p.node,label:human(p.node),font:{size:13,color:"#111",strokeWidth:4,strokeColor:"#fff"}})}return}const nb=[p.node,...net.getConnectedNodes(p.node)];hovered=nb;ns.update(nb.map(id=>({id,label:human(id),font:{size:id===p.node?18:13,color:"#111",strokeWidth:4,strokeColor:"#fff"}})));net.selectEdges(net.getConnectedEdges(p.node))});
+net.on("blurNode",()=>{if(mode!=="web"){if(hovered.length){ns.update(hovered.map(id=>({id,label:""})));hovered=[]}return}ns.update(hovered.map(id=>({id,label:feeds(id)>=20?human(id):"",font:{size:15,color:"#222",strokeWidth:4,strokeColor:"#fff"}})));hovered=[];net.unselectAll()});
+net.on("click",p=>{if(p.nodes[0])trace(p.nodes[0])});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.activeElement!==q&&mode==="trace")web();if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}});
 // ---- legend = app toggles ----
+document.getElementById("fit").onclick=()=>net.fit({animation:{duration:600,easingFunction:"easeInOutQuad"}});
 const L=document.getElementById("legend");function legend(){L.innerHTML=Object.entries(COLOR).map(([a,c])=>'<span class="tog'+(hidden.has(a)?" off":"")+'" data-app="'+a+'"><i class="dot" style="background:'+c+'"></i>'+a+'</span>').join("")+'<div class="sub" style="margin-top:3px">Click an app to hide or show it</div>'}
 L.onclick=e=>{const t=e.target.closest(".tog");if(!t)return;const a=t.dataset.app;hidden.has(a)?hidden.delete(a):hidden.add(a);ns.update(webIds.map(id=>({id,hidden:hidden.has(appOf(id))})));legend()};legend();
 // ---- search + examples ----
