@@ -1,6 +1,6 @@
 # Tool dependency graph - Google Super + GitHub
 
-Open `out/graph.html`. It starts on the whole web - every tool with a dependency, colored by app, with the biggest "first step" tools listed. Click any dot (or search, or hit an example button) to zoom into one action. It shows the plan an agent would follow - what to ask the user, which tools to run first - next to the graph, and **Play the plan** walks through it step by step.
+Open `out/graph.html`. It starts on the whole web - every tool with a dependency, colored by app, with the biggest "first step" tools listed. Click any dot (or search, or hit an example button) and the web stays put: everything else fades, that action's chain of prerequisites lights up, and the side panel shows the plan. The layout is computed at build time so the page loads instantly; app names in the legend toggle apps on and off. It shows the plan an agent would follow - what to ask the user, which tools to run first - next to the graph, and **Play the plan** walks through it step by step.
 
 **Heads up:** the OpenRouter key from `scaffold.sh` didn't work for me. The key endpoint returned "Invalid API key" for my Composio key - and for a made-up one too, so I couldn't tell which side the problem was on. Rather than skip the LLM part, I used my own Claude (Opus 4.5 through my Claude Code login) for the judge pass below.
 
