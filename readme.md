@@ -1,3 +1,5 @@
+> **Submission:** start with [SOLUTION.md](SOLUTION.md) (approach, eval, plans) and the live viewer at https://haashimameer.github.io/composio-dep-graph/out/graph.html. The original assignment readme follows below.
+
 # build a tool dependency graph (60-120 mins)
 
 we care about the quality and structure of the dependency relationships you discover
