@@ -117,15 +117,26 @@ return '<div class="title">The whole web</div><div class="desc">Each dot is a to
 '<div class="card"><h4>Most-used first steps</h4>'+hubs.map(h=>'<div class="hub" data-id="'+h+'"><i class="dot" style="background:'+COLOR[appOf(h)]+'"></i>'+human(h)+'<span class="n">feeds '+feeds(h)+'</span></div>').join("")+'</div>'}
 function bindPanel(){const B=document.getElementById("body");B.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>trace(b.dataset.id));const p=document.getElementById("play");if(p)p.onclick=play;const bk=document.getElementById("back");if(bk)bk.onclick=web}
 function setBody(h){const B=document.getElementById("body");B.style.animation="none";B.offsetHeight;B.style.animation="";B.innerHTML=h;bindPanel()}
-function web(){stop();mode="web";focusId=null;ns.update(webIds.map(base));es.update(D.edges.map(ebase));net.unselectAll();setBody(webPanel());try{history.replaceState(null,"",location.pathname)}catch(e){}}
+function web(){stop();restore();mode="web";focusId=null;ns.update(webIds.map(base));es.update(D.edges.map(ebase));net.unselectAll();setBody(webPanel());try{history.replaceState(null,"",location.pathname)}catch(e){}}
+
+// ---- declutter: in a trace, nudge only the named dots apart so labels don't collide; slide back on exit ----
+const moved=new Map();let tween=null;
+function animateTo(targets){if(tween)cancelAnimationFrame(tween);const from=new Map(targets.map(([id])=>{const p=net.getPositions([id])[id];return[id,p]}));const t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/320),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ns.update(targets.map(([id,x,y])=>{const f=from.get(id);return{id,x:f.x+(x-f.x)*e,y:f.y+(y-f.y)*e}}));if(k<1)tween=requestAnimationFrame(step)};tween=requestAnimationFrame(step)}
+function restore(){if(!moved.size)return;const back=[...moved.keys()].map(id=>[id,D.pos[id][0],D.pos[id][1]]);moved.clear();animateTo(back)}
+function declutter(ids,fontOf,sizeOf,anchor){const B=ids.filter(id=>D.pos[id]).map(id=>{const f=fontOf(id),r=sizeOf(id);return{id,x:D.pos[id][0],y:D.pos[id][1],w:Math.max(human(id).length*f*.56,r*2)+10,h:r*2+f*1.5,dy:f*.75}});
+for(let it=0;it<120;it++){let hit=false;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];const dx=b.x-a.x,dy=(b.y+b.dy)-(a.y+a.dy);const ox=(a.w+b.w)/2-Math.abs(dx),oy=(a.h+b.h)/2-Math.abs(dy);if(ox<=0||oy<=0)continue;hit=true;
+const wa=a.id===anchor?0:b.id===anchor?1:.5,wb=1-wa;if(oy<ox){const m=(oy+2)*(dy>=0?1:-1);a.y-=m*wa;b.y+=m*wb}else{const m=(ox+2)*(dx>=0?1:-1);a.x-=m*wa;b.x+=m*wb}}if(!hit)break}
+const out=B.filter(b=>Math.abs(b.x-D.pos[b.id][0])>.5||Math.abs(b.y-D.pos[b.id][1])>.5);out.forEach(b=>moved.set(b.id,1));if(out.length)animateTo(out.map(b=>[b.id,b.x,b.y]))}
 // ---- trace: keep the web, light up the chain ----
 function chain(id,pl){const P=pl||planFor(D.nodes,D.edges,id,3);const S=new Set([id,...P.steps.map(x=>x.tool)]);(into.get(id)||[]).forEach(i=>S.add(D.edges[i][0]));
 const EI=new Set();S.forEach(t=>(into.get(t)||[]).forEach(i=>{if(S.has(D.edges[i][0]))EI.add(i)}));return{S,EI}}
-function trace(id){stop();const n=N.get(id);if(!n)return;mode="trace";focusId=id;hovered=[];plan=planFor(D.nodes,D.edges,id,3);const {S,EI}=chain(id,plan);const inPlan=new Set(plan.steps.map(s=>s.tool));
+function trace(id){stop();const n=N.get(id);if(!n)return;if(moved.size){[...moved.keys()].forEach(m=>ns.update({id:m,x:D.pos[m][0],y:D.pos[m][1]}));moved.clear()}mode="trace";focusId=id;hovered=[];plan=planFor(D.nodes,D.edges,id,3);const {S,EI}=chain(id,plan);const inPlan=new Set(plan.steps.map(s=>s.tool));
 const OUT=new Set(outof.get(id)||[]);const DOWN=new Set([...OUT].map(i=>D.edges[i][1]));const DLAB=new Set([...DOWN].slice(0,12));
 ns.update(webIds.map(w=>{const up=S.has(w),dn=DOWN.has(w)&&!up,on=up||dn,c=COLOR[appOf(w)],lab=up||(dn&&DLAB.has(w));return{id:w,label:lab?human(w):"",color:{background:w===id?"#fbbc04":on?c:hexA(c,.1),border:inPlan.has(w)?"#111":dn?"#1a73e8":on?c:hexA(c,.1)},borderWidth:inPlan.has(w)?2.5:dn?2:1,font:{size:w===id?19:inPlan.has(w)?16:up?13:dn?12:14,color:dn?"#174ea6":"#222",strokeWidth:5,strokeColor:"#fff"},size:on?(w===id?16:inPlan.has(w)?12:up?8:7):3}}));
 es.update(D.edges.map((e,i)=>OUT.has(i)&&!EI.has(i)?{id:i,color:{color:"rgba(26,115,232,.55)"},width:1.2,label:""}:EI.has(i)?{id:i,color:{color:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?"#f29900":"rgba(90,100,115,.55)"},width:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?2.4:.8,label:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?e[2]:"",font:{size:12,color:"#7a4f00",strokeWidth:4,strokeColor:"#fff"}}:{id:i,color:{color:"rgba(110,120,135,.05)"},width:.4,label:""}));
-const vis_=[...S,...DOWN].filter(s=>D.pos[s]);if(vis_.length)net.fit({nodes:vis_,animation:{duration:700,easingFunction:"easeInOutQuad"}});
+const named=webIds.filter(w=>S.has(w)||(DOWN.has(w)&&DLAB.has(w)));declutter(named,w=>w===id?19:inPlan.has(w)?16:S.has(w)?13:12,w=>w===id?16:inPlan.has(w)?12:S.has(w)?8:7,id);
+const vis_=[...S,...DOWN].filter(s=>D.pos[s]);if(vis_.length)setTimeout(()=>{if(focusId===id)net.fit({nodes:vis_,animation:{duration:650,easingFunction:"easeInOutQuad"}})},moved.size?340:0);
 renderPlan(n);try{history.replaceState(null,"","#"+id)}catch(e){}}
 function renderPlan(n){const a=appOf(n.id);const pre=plan.steps.length-1;let h='<button class="back" id="back">&larr; Back to the whole web</button><div class="title"><i class="dot" style="background:'+COLOR[a]+'"></i>'+human(n.id)+'</div><div class="desc">'+a+' · '+esc(n.d)+'</div>';
 h+='<div class="sub" style="margin:-4px 0 10px">Tip: click any named dot on the map, or any tool name below, to trace it next.</div><div style="display:flex;gap:8px;align-items:center">'+(pre?'<button class="play" id="play">&#9654; Play the plan</button>':'')+'<span class="sub">'+(pre?pre+' step'+(pre===1?"":"s")+' before the call':'Nothing to fetch first. Just ask the user and run it.')+'</span></div>';
