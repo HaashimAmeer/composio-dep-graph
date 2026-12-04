@@ -114,7 +114,7 @@ const feeds=id=>(outof.get(id)||[]).length;
 const webIds=Object.keys(D.pos);const hidden=new Set();
 const base=id=>({id,x:D.pos[id][0],y:D.pos[id][1],shape:"dot",size:4+Math.sqrt(feeds(id))*2.6,label:feeds(id)>=20?human(id):"",title:human(id)+" · "+appOf(id)+(feeds(id)?" · feeds "+feeds(id):""),
   color:{background:COLOR[appOf(id)],border:COLOR[appOf(id)],highlight:{background:"#fbbc04",border:"#000"},hover:{background:"#fbbc04",border:"#000"}},font:{size:15,color:"#222",strokeWidth:4,strokeColor:"#fff"},hidden:hidden.has(appOf(id))});
-const ebase=(e,i)=>({id:i,from:e[0],to:e[1],arrows:{to:{enabled:true,scaleFactor:.35}},color:{color:"rgba(110,120,135,.18)",highlight:"#f29900",hover:"#f29900"},width:.6,title:e[2]+" ← "+e[4],label:"",smooth:false});
+const ebase=(e,i)=>({id:i,from:e[0],to:e[1],arrows:{to:{enabled:true,scaleFactor:.35}},color:{color:"rgba(110,120,135,.18)",highlight:"#f29900",hover:"#f29900"},width:.6,title:human(e[0])+" gives "+e[2]+" to "+human(e[1])+" (from "+e[4]+")",label:"",smooth:false});
 const ns=new vis.DataSet(webIds.map(base)),es=new vis.DataSet(D.edges.map(ebase));
 const net=new vis.Network(document.getElementById("net"),{nodes:ns,edges:es},{physics:false,layout:{improvedLayout:false},nodes:{scaling:{label:{enabled:true,min:11,max:20,drawThreshold:8,maxVisible:24}}},interaction:{hover:true,tooltipDelay:60,hideEdgesOnDrag:true,hideEdgesOnZoom:true,zoomSpeed:.7}});
 let mode="web",focusId=null,plan=null,playing=null;
@@ -126,15 +126,16 @@ function bindPanel(){const B=document.getElementById("body");B.querySelectorAll(
 function setBody(h){const B=document.getElementById("body");B.style.animation="none";B.offsetHeight;B.style.animation="";B.innerHTML=h;bindPanel()}
 function web(){stop();mode="web";focusId=null;ns.update(webIds.map(base));es.update(D.edges.map(ebase));net.unselectAll();setBody(webPanel());try{history.replaceState(null,"",location.pathname)}catch(e){}}
 // ---- trace: keep the web, light up the chain ----
-function chain(id){const S=new Set([id]),EI=new Set();let fr=[id];for(let d=0;d<3;d++){const nx=[];fr.forEach(t=>(into.get(t)||[]).forEach(i=>{EI.add(i);const f=D.edges[i][0];if(!S.has(f)){S.add(f);nx.push(f)}}));fr=nx}return{S,EI}}
-function trace(id){stop();const n=N.get(id);if(!n)return;mode="trace";focusId=id;hovered=[];plan=planFor(D.nodes,D.edges,id,3);const {S,EI}=chain(id);const inPlan=new Set(plan.steps.map(s=>s.tool));
+function chain(id,pl){const P=pl||planFor(D.nodes,D.edges,id,3);const S=new Set([id,...P.steps.map(x=>x.tool)]);(into.get(id)||[]).forEach(i=>S.add(D.edges[i][0]));
+const EI=new Set();S.forEach(t=>(into.get(t)||[]).forEach(i=>{if(S.has(D.edges[i][0]))EI.add(i)}));return{S,EI}}
+function trace(id){stop();const n=N.get(id);if(!n)return;mode="trace";focusId=id;hovered=[];plan=planFor(D.nodes,D.edges,id,3);const {S,EI}=chain(id,plan);const inPlan=new Set(plan.steps.map(s=>s.tool));
 const OUT=new Set(outof.get(id)||[]);const DOWN=new Set([...OUT].map(i=>D.edges[i][1]));const DLAB=new Set([...DOWN].slice(0,12));
-ns.update(webIds.map(w=>{const up=S.has(w),dn=DOWN.has(w)&&!up,on=up||dn,c=COLOR[appOf(w)],lab=inPlan.has(w)||w===id||(dn&&DLAB.has(w));return{id:w,label:lab?human(w):"",color:{background:w===id?"#fbbc04":on?c:hexA(c,.1),border:inPlan.has(w)?"#111":dn?"#1a73e8":on?c:hexA(c,.1)},borderWidth:inPlan.has(w)?2.5:dn?2:1,font:{size:w===id?19:inPlan.has(w)?16:dn?12:14,color:dn?"#174ea6":"#222",strokeWidth:5,strokeColor:"#fff"},size:on?(w===id?16:inPlan.has(w)?12:dn?7:6):3}}));
+ns.update(webIds.map(w=>{const up=S.has(w),dn=DOWN.has(w)&&!up,on=up||dn,c=COLOR[appOf(w)],lab=up||(dn&&DLAB.has(w));return{id:w,label:lab?human(w):"",color:{background:w===id?"#fbbc04":on?c:hexA(c,.1),border:inPlan.has(w)?"#111":dn?"#1a73e8":on?c:hexA(c,.1)},borderWidth:inPlan.has(w)?2.5:dn?2:1,font:{size:w===id?19:inPlan.has(w)?16:up?13:dn?12:14,color:dn?"#174ea6":"#222",strokeWidth:5,strokeColor:"#fff"},size:on?(w===id?16:inPlan.has(w)?12:up?8:7):3}}));
 es.update(D.edges.map((e,i)=>OUT.has(i)&&!EI.has(i)?{id:i,color:{color:"rgba(26,115,232,.55)"},width:1.2,label:""}:EI.has(i)?{id:i,color:{color:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?"#f29900":"rgba(90,100,115,.55)"},width:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?2.4:.8,label:inPlan.has(e[0])&&(inPlan.has(e[1])||e[1]===id)?e[2]:"",font:{size:12,color:"#7a4f00",strokeWidth:4,strokeColor:"#fff"}}:{id:i,color:{color:"rgba(110,120,135,.05)"},width:.4,label:""}));
 const vis_=[...S,...DOWN].filter(s=>D.pos[s]);if(vis_.length)net.fit({nodes:vis_,animation:{duration:700,easingFunction:"easeInOutQuad"}});
 renderPlan(n);try{history.replaceState(null,"","#"+id)}catch(e){}}
 function renderPlan(n){const a=appOf(n.id);const pre=plan.steps.length-1;let h='<button class="back" id="back">&larr; Back to the whole web</button><div class="title"><i class="dot" style="background:'+COLOR[a]+'"></i>'+human(n.id)+'</div><div class="desc">'+a+' · '+esc(n.d)+'</div>';
-h+='<div style="display:flex;gap:8px;align-items:center">'+(pre?'<button class="play" id="play">&#9654; Play the plan</button>':'')+'<span class="sub">'+(pre?pre+' step'+(pre===1?"":"s")+' before the call':'Nothing to fetch first. Just ask the user and run it.')+'</span></div>';
+h+='<div class="sub" style="margin:-4px 0 10px">Tip: click any named dot on the map, or any tool name below, to trace it next.</div><div style="display:flex;gap:8px;align-items:center">'+(pre?'<button class="play" id="play">&#9654; Play the plan</button>':'')+'<span class="sub">'+(pre?pre+' step'+(pre===1?"":"s")+' before the call':'Nothing to fetch first. Just ask the user and run it.')+'</span></div>';
 if(!D.pos[n.id])h+='<div class="card sub">This tool has no dependencies in the graph, so it isn\\'t on the web.</div>';
 if(plan.askOnce.length)h+='<div class="card"><h4>Ask once per session</h4>'+plan.askOnce.map(x=>'<span class="pill">'+esc(x.text)+'</span>').join("")+'</div>';
 if(plan.askUser.length)h+='<div class="card"><h4>Ask the user</h4>'+plan.askUser.map(x=>'<span class="pill">'+esc(x.text)+'</span>').join("")+'</div>';
@@ -144,7 +145,7 @@ h+='<details><summary>Every input this tool takes ('+n.inputs.length+')</summary
 setBody(h)}
 function stop(){if(playing){clearInterval(playing);playing=null}document.querySelectorAll(".step").forEach(s=>s.classList.remove("on"))}
 function play(){stop();let i=0;const steps=plan.steps;const tick=()=>{document.querySelectorAll(".step").forEach(s=>s.classList.remove("on"));
-if(i>=steps.length){stop();net.unselectAll();const {S}=chain(focusId);net.fit({nodes:[...S].filter(s=>D.pos[s]),animation:{duration:600}});return}
+if(i>=steps.length){stop();net.unselectAll();const {S}=chain(focusId,plan);net.fit({nodes:[...S].filter(s=>D.pos[s]),animation:{duration:600}});return}
 const el=document.getElementById("s"+i);el.classList.add("on");el.scrollIntoView({block:"nearest",behavior:"smooth"});const t=steps[i].tool;
 if(D.pos[t]){net.selectNodes([t]);net.focus(t,{scale:1.4,animation:{duration:600,easingFunction:"easeInOutQuad"}})}i++};tick();playing=setInterval(tick,1500)}
 // ---- hover preview: light a node's direct neighbours ----
@@ -152,6 +153,7 @@ let hovered=[];
 net.on("hoverNode",p=>{if(mode!=="web"){const cur=ns.get(p.node);if(cur&&!cur.label){hovered=[p.node];ns.update({id:p.node,label:human(p.node),font:{size:13,color:"#111",strokeWidth:4,strokeColor:"#fff"}})}return}const nb=[p.node,...net.getConnectedNodes(p.node)];hovered=nb;ns.update(nb.map(id=>({id,label:human(id),font:{size:id===p.node?18:13,color:"#111",strokeWidth:4,strokeColor:"#fff"}})));net.selectEdges(net.getConnectedEdges(p.node))});
 net.on("blurNode",()=>{if(mode!=="web"){if(hovered.length){ns.update(hovered.map(id=>({id,label:""})));hovered=[]}return}ns.update(hovered.map(id=>({id,label:feeds(id)>=20?human(id):"",font:{size:15,color:"#222",strokeWidth:4,strokeColor:"#fff"}})));hovered=[];net.unselectAll()});
 net.on("click",p=>{if(p.nodes[0])trace(p.nodes[0])});
+net.on("hoverNode",()=>{document.getElementById("net").style.cursor="pointer"});net.on("blurNode",()=>{document.getElementById("net").style.cursor="default"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.activeElement!==q&&mode==="trace")web();if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}});
 // ---- legend = app toggles ----
 document.getElementById("fit").onclick=()=>net.fit({animation:{duration:600,easingFunction:"easeInOutQuad"}});
